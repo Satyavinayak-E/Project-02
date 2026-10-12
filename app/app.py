@@ -1,6 +1,6 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 
 
 class AppHandler(BaseHTTPRequestHandler):
@@ -20,6 +20,7 @@ class AppHandler(BaseHTTPRequestHandler):
           <body>
             <h1>DevOps Lab Application</h1>
             <p>Version: {APP_VERSION}</p>
+            <p>Deployment workflow is under development</p>
           </body>
         </html>
         """
