@@ -26,7 +26,11 @@ class AppHandler(BaseHTTPRequestHandler):
         """
         self.wfile.write(message.encode())
 
+if __name__ == "__main__":
+    server = HTTPServer(("127.0.0.1", 8000), AppHandler)
+    print(f"Application {APP_VERSION} running on port 8000")
+    server.serve_forever()
 
-server = HTTPServer(("127.0.0.1", 8000), AppHandler)
+'''server = HTTPServer(("127.0.0.1", 8000), AppHandler)
 print(f"Application {APP_VERSION} running on port 8000")
-server.serve_forever()
+server.serve_forever()'''
