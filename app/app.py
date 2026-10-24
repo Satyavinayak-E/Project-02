@@ -1,6 +1,6 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.0.0"
 
 
 class AppHandler(BaseHTTPRequestHandler):
