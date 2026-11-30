@@ -2,10 +2,9 @@ pipeline {
     agent any
 
     stages {
-        stage('Check Windows Environment') {
+        stage('Check Python') {
             steps {
-                bat 'where python'
-                bat 'python --version'
+                bat '"C:\\Users\\USER\\AppData\\Local\\Python\\bin\\python.exe" --version'
             }
         }
     }
