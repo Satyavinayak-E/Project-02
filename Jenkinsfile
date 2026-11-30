@@ -31,19 +31,24 @@ pipeline {
                 bat '"%PYTHON%" -m unittest discover -s tests -v'
             }
         }
-
         stage('Package') {
             steps {
-                bat 'if not exist dist mkdir dist'
-                bat 'tar -czf dist/application.tar.gz app/'
+                powershell '''
+                if (!(Test-Path "dist")) {
+                    New-Item -ItemType Directory -Path "dist" | Out-Null
+                }
+                Compress-Archive -Path "app" `
+                     -DestinationPath "dist/application.zip" `
+                     -Force
+                Write-Host "Application packaged successfully"
+                '''
                 archiveArtifacts(
-                    artifacts: 'dist/application.tar.gz',
+                    artifacts: 'dist/application.zip',
                     fingerprint: true
                 )
             }
         }
-    }
-
+        
     post {
         success {
             echo 'CI pipeline succeeded!'
@@ -56,4 +61,3 @@ pipeline {
         }
     }
 }
-
