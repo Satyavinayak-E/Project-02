@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -30,31 +31,38 @@ pipeline {
                 bat '"%PYTHON%" -m unittest discover -s tests -v'
             }
         }
+
         stage('Package') {
             steps {
                 powershell '''
-                if (!(Test-Path "dist")) {
-                    New-Item -ItemType Directory -Path "dist" | Out-Null
-                }
-                Compress-Archive -Path "app" `
-                     -DestinationPath "dist/application.zip" `
-                     -Force
-                Write-Host "Application packaged successfully"
+                    if (!(Test-Path "dist")) {
+                        New-Item -ItemType Directory -Path "dist" | Out-Null
+                    }
+
+                    Compress-Archive -Path "app" `
+                        -DestinationPath "dist/application.zip" `
+                        -Force
+
+                    Write-Host "Application packaged successfully"
                 '''
+
                 archiveArtifacts(
                     artifacts: 'dist/application.zip',
                     fingerprint: true
                 )
             }
         }
-        
+    }
+
     post {
         success {
             echo 'CI pipeline succeeded!'
         }
+
         failure {
             echo 'CI pipeline failed. Check Console Output.'
         }
+
         always {
             echo 'Pipeline finished.'
         }
